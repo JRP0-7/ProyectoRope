@@ -24,6 +24,8 @@ import jr.cutrope.Main;
 import jr.cutrope.game.Efectos;
 import jr.cutrope.io.Imagenes;
 
+// Herencia: clase base de todas las pantallas (login, menus, config, mapa y niveles). Pone fondo, sonido de clic y liberacion de recursos.
+
 public abstract class ScreenBase implements Screen {
     protected Main juego;
     protected Stage escenario;
