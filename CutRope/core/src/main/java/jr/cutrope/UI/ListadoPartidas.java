@@ -19,7 +19,6 @@ public class ListadoPartidas extends ScreenBase{
     int accion =0;
 
     public ListadoPartidas(Main juego, int accion) {
-        //0 es jugar, 1 es eliminar
         super(juego);
         this.accion = accion;
     }
