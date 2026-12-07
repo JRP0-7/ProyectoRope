@@ -22,7 +22,7 @@ public class Nivel4 extends Nivel{
         zona.agregarItem(new Estrella(new Vector2(2.2f, 5.7f)));
         zona.agregarItem(new Estrella(new Vector2(2.2f, 6.5f)));
         zona.agregarItem(new Estrella(new Vector2(2.2f, 7.2f)));
-        zona.agregarItem(new Bicho(new Vector2(2.7f, 1.5f)));
+        zona.agregarItem(new Bicho(new Vector2(2.2f, 1.5f)));
     }
 
     @Override

@@ -104,6 +104,7 @@ public class GameZone extends GameBase{
         for (GameItems gi : items) {
             gi.dibujarImagen(lote);
         }
+        candy.dibujarImagen(lote);
     }
 
     @Override

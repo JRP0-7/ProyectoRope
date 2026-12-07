@@ -10,7 +10,7 @@ import jr.cutrope.io.Imagenes;
 public class Bicho extends GameItems{
     private static final String RUTA = "imagenes/personaje.png";
     private static final String RUTA_COME = "imagenes/personaje_come.png";
-    private static final float ALTO_IMAGEN = 140f;
+    private static final float ALTO_IMAGEN = 90f;
     private boolean listoComer;
     public Bicho(Vector2 posicion) {
         super(posicion, 0.7f);

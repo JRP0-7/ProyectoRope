@@ -19,11 +19,12 @@ public class Nivel3 extends Nivel{
         zona.atarCuerda(0.5f, 6.6f, 10);
         zona.atarCuerda(1.9f, 6.6f, 10);
         zona.atarCuerda(3.0f, 6.9f, 10);
-        zona.agregarItem(new Pinchos(new Vector2(2.0f, 2.4f), 2.8f, 0.25f, Pinchos.Lado.ARRIBA));
+        zona.agregarItem(new Pinchos(new Vector2(1.25f, 2.4f), 2.5f, 0.25f, Pinchos.Lado.ARRIBA));
+        zona.agregarItem(new Pinchos(new Vector2(4.0f, 2.4f), 1f, 0.25f, Pinchos.Lado.ARRIBA));
         zona.agregarItem(new Estrella(new Vector2(2.3f, 4.5f)));
-        zona.agregarItem(new Estrella(new Vector2(3.5f, 4.5f)));
-        zona.agregarItem(new Estrella(new Vector2(4.0f, 4.6f)));
-        zona.agregarItem(new Bicho(new Vector2(4.0f, 3.4f)));
+        zona.agregarItem(new Estrella(new Vector2(3.4f, 4.2f)));
+        zona.agregarItem(new Estrella(new Vector2(4.0f, 4.9f)));
+        zona.agregarItem(new Bicho(new Vector2(3.0f, 1.5f)));
     }
 
     @Override

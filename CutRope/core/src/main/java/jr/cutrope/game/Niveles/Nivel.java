@@ -92,7 +92,6 @@ public abstract class Nivel extends ScreenBase {
         Box2D.init();
         vidas = VIDAS_INICIALES;
         corte = new Corte(vista, zona, this);
-        hilo = new Acciones<>(eventos, e -> Gdx.app.postRunnable(() -> procesar(e)));
         hilo = new Acciones<>(eventos, e -> {
             juego.getAudio().reproducir(e.getEfecto());
             Gdx.app.postRunnable(() -> procesar(e));
@@ -202,7 +201,7 @@ public abstract class Nivel extends ScreenBase {
                 ganar();
                 break;
             case FALLO:
-                perder();
+                actualizarHud();
                 break;
             case BURBUJA_ATRAPA:
                 zona.flotar();
@@ -246,7 +245,7 @@ public abstract class Nivel extends ScreenBase {
         Resultados(ultimo ? Texto.JUEGO_COMPLETADO.get() : Texto.EXITO.get(), datos, !ultimo);
     }
 
-    private void perder(){
+    public void perder(){
         if (estado != Estado.JUGANDO) {
             return;
         }

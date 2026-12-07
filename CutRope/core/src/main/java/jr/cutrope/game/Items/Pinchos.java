@@ -27,7 +27,7 @@ public class Pinchos extends GameItems{
 
     @Override
     public void alTocar(Nivel nivel) {
-        nivel.perderVida();
+        nivel.perder();
     }
 
     private void triangulo(ShapeRenderer pincel, float ax, float ay, float bx, float by, float cx, float cy) {
