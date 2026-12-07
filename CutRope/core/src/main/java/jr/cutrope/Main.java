@@ -17,7 +17,6 @@ import jr.cutrope.io.Texto;
 import jr.cutrope.game.Musica;
 import jr.cutrope.io.DataManage;
 
-/** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends Game {
         Skin skin = new Skin();
         ScreenNavigator pages;
