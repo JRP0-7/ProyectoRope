@@ -44,7 +44,6 @@ public class DataManage {
             T objeto = (T) ois.readObject();
             return objeto;
         }
-        // EXCEPCIONES: un archivo inexistente se representa como ausencia de datos; otros errores indican corrupción.
         catch(FileNotFoundException e){
             return null;
         }
