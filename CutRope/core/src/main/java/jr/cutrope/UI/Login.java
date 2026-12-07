@@ -84,8 +84,6 @@ public class Login extends ScreenBase {
                         lblDato.setColor(ROJO);
                         return;
                     }
-
-                // juego.getScreenNavigator().avanzar(new jr.cutrope.game.Nivel1(juego));
             }
         });
         TextButton btnCrearC = new TextButton(Texto.CREAR_CUENTA.get(), skin, "small");
@@ -148,7 +146,5 @@ public class Login extends ScreenBase {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         escenario.act(delta);
         escenario.draw();
-        // ScreenUtils.clear(0, 0, 0, 0);
-
     }
 }
