@@ -1,5 +1,6 @@
 package jr.cutrope.UI;
 
+import jr.cutrope.io.Musicas;
 import jr.cutrope.io.Texto;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -30,6 +31,8 @@ public class Registro extends ScreenBase{
         Skin skin = juego.getSkin();
         Table tablaInicio = new Table();
         tablaInicio.setFillParent(true);
+
+        juego.getMusica().cambiar(Musicas.MENU1);
 
         Label titulo = new Label(Texto.REGISTRO.get(), skin);
         Label lblTieneSize = new Label(Texto.TIENE_TAMANO.get(), skin);

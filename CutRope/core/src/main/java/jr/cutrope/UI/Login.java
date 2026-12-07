@@ -1,6 +1,7 @@
 package jr.cutrope.UI;
 
 import jr.cutrope.io.Idiomas;
+import jr.cutrope.io.Musicas;
 import jr.cutrope.io.Texto;
 import java.security.NoSuchAlgorithmException;
 
@@ -32,6 +33,8 @@ public class Login extends ScreenBase {
         skin = juego.getSkin();
         Table tablaInicio = new Table();
         tablaInicio.setFillParent(true);
+
+        juego.getMusica().cambiar(Musicas.MENU1);
 
         Label titulo = new Label("Login", skin);
         Label lblDato = new Label("", skin);
