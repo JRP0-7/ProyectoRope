@@ -20,8 +20,8 @@ public class Registro extends ScreenBase{
 
 
     @Override
-    protected float margenSuperior() {
-        return 0.30f;
+    protected String rutaFondo() {
+        return "imagenes/fondo_registro.png";
     }
 
     @Override
@@ -32,7 +32,7 @@ public class Registro extends ScreenBase{
         Table tablaInicio = new Table();
         tablaInicio.setFillParent(true);
 
-        juego.getMusica().cambiar(Musicas.MENU1);
+        juego.getMusica().cambiar(Musicas.LOGIN);
 
         Label titulo = new Label(Texto.REGISTRO.get(), skin);
         Label lblTieneSize = new Label(Texto.TIENE_TAMANO.get(), skin);
@@ -148,7 +148,7 @@ public class Registro extends ScreenBase{
             }
         });
 
-        TextButton btnVolver = new TextButton(Texto.VOLVER.get(), skin, "small");
+        TextButton btnVolver = new TextButton(Texto.VOLVER.get(), skin, "secundario");
         btnVolver.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -178,8 +178,10 @@ public class Registro extends ScreenBase{
     tablaInicio.add(lblSonIguales).row();
     tablaInicio.add(lblError).width(300).height(60).colspan(2).row();
 
-    tablaInicio.add(btnRegistrar).colspan(2).row();
-    tablaInicio.add(btnVolver).colspan(2).row();
+    Table filaBotones = new Table();
+    filaBotones.add(btnRegistrar).width(ANCHO_BOTON_PAR).height(ALTO_BOTON).padRight(10);
+    filaBotones.add(btnVolver).width(ANCHO_BOTON_PAR).height(ALTO_BOTON);
+    tablaInicio.add(filaBotones).colspan(2).row();
     escenario.addActor(tablaInicio);
 
     }

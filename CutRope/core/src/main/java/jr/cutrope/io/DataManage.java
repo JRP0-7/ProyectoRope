@@ -15,6 +15,7 @@ import jr.cutrope.error.ArchivoCorruptoException;
 import jr.cutrope.error.CreationErrorException;
 
 public class DataManage {
+    // Archivo binario (serializacion): serializacion de objetos Java (ObjectOutputStream) para perfil, preferencias, estadisticas y partidas.
     public static <T> void guardar(T object, File archivo) throws CreationErrorException{
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(archivo))) {
             oos.writeObject(object);
@@ -38,6 +39,7 @@ public class DataManage {
 
 
 
+    // Archivo binario: archivo inexistente devuelve null; archivo danado lanza ArchivoCorruptoException (el juego no se cierra).
     public static <T> T leer(File archivo) throws ArchivoCorruptoException{
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(archivo))){
             @SuppressWarnings("unchecked")

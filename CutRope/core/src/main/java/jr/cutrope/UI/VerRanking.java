@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import jr.cutrope.Main;
+import jr.cutrope.io.Musicas;
 import jr.cutrope.data.EntradaRanking;
 
 import java.util.ArrayList;
@@ -30,6 +31,7 @@ public class VerRanking extends ScreenBase {
     @Override
     public void show() {
         super.iniciarStage();
+        juego.getMusica().cambiar(Musicas.RANKING);
         Skin skin = juego.getSkin();
         String actual = juego.getPerfilActual().getUser();
         ArrayList<EntradaRanking> top = juego.getPm().ranking(MAXIMO);
@@ -42,7 +44,7 @@ public class VerRanking extends ScreenBase {
         }
         for (int i = 0; i < top.size(); i++) {
             EntradaRanking e = top.get(i);
-            Color color = e.getUsuario().equals(actual) ? Color.GOLD : Color.WHITE;
+            Color color = e.getUsuario().equals(actual) ? VERDE : Color.WHITE;
             Label pos = new Label((i + 1) + ".", skin);
             Label nombre = new Label(e.getUsuario(), skin);
             Label puntos = new Label(e.getPuntaje() + " pts", skin);
@@ -54,7 +56,7 @@ public class VerRanking extends ScreenBase {
             lista.add(puntos).right().pad(4).row();
         }
 
-        TextButton btnVolver = new TextButton(Texto.VOLVER.get(), skin, "small");
+        TextButton btnVolver = new TextButton(Texto.VOLVER.get(), skin, "secundario");
         btnVolver.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -66,7 +68,7 @@ public class VerRanking extends ScreenBase {
         tabla.setFillParent(true);
         tabla.add(lblTitulo).padBottom(20).row();
         tabla.add(lista).row();
-        tabla.add(btnVolver).width(240).height(50).padTop(20).row();
+        tabla.add(btnVolver).width(ANCHO_BOTON).height(ALTO_BOTON).padTop(20).row();
         escenario.addActor(tabla);
     }
 

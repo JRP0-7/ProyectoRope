@@ -74,7 +74,7 @@ public class ConfigIdioma extends ScreenBase {
             }
         });
 
-        TextButton btnVolver = new TextButton(Texto.VOLVER.get(), skin, "small");
+        TextButton btnVolver = new TextButton(Texto.VOLVER.get(), skin, "secundario");
         btnVolver.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -87,8 +87,8 @@ public class ConfigIdioma extends ScreenBase {
         tabla.add(lblTitulo).padBottom(24).row();
         tabla.add(selIdioma).width(240).pad(8).row();
         tabla.add(lblDato).padTop(8).row();
-        tabla.add(btnGuardar).width(240).height(50).padTop(16).row();
-        tabla.add(btnVolver).width(240).height(50).padTop(8).row();
+        tabla.add(btnGuardar).width(ANCHO_BOTON).height(ALTO_BOTON).padTop(16).row();
+        tabla.add(btnVolver).width(ANCHO_BOTON).height(ALTO_BOTON).padTop(8).row();
         escenario.addActor(tabla);
     }
 

@@ -138,6 +138,7 @@ public class ProfileManager{
         return usuario;
     }
 
+    // Recursivo/recursiva (recursividad): borra una carpeta y todo su contenido. Caso base: el elemento es un archivo (o carpeta vacia).
     public static boolean borrar(File elemento) {
         if (elemento.isDirectory()) {
             File[] hijos = elemento.listFiles();
@@ -177,6 +178,7 @@ public class ProfileManager{
         DataManage.guardarSeguro(est, new File(root, user + "/estadisticas.dat"));
     }
 
+    // Ranking: recorre las carpetas de todos los usuarios, ordena por puntaje y devuelve los mejores.
     public ArrayList<EntradaRanking> ranking(int maximo) {
         ArrayList<EntradaRanking> todos = new ArrayList<>();
         recorrer(root, todos);
@@ -202,6 +204,7 @@ public class ProfileManager{
         return 0;
     }
 
+    // Recursivo/recursiva (recursividad): recorre todas las carpetas buscando estadisticas.dat para el ranking. Caso base: carpeta sin hijos.
     private void recorrer(File carpeta, ArrayList<EntradaRanking> acumulado) {
         File[] hijos = carpeta.listFiles();
         if (hijos == null) {

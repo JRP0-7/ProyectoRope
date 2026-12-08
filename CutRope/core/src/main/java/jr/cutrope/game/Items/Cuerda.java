@@ -20,6 +20,7 @@ public class Cuerda {
         inicio = tejer(mundo.createBody(def), segmentos);
     }
 
+    // Recursivo/recursiva (recursividad): construye la cuerda segmento a segmento. Caso base: faltan == 0 (ultimo segmento, se une al caramelo).
     private Segmentos tejer(Body actual, int faltan) {
         if (faltan == 0) {
             unir(actual, caramelo);

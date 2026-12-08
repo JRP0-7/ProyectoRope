@@ -50,7 +50,7 @@ public class ConfigDatos extends ScreenBase {
 
     @Override
     protected String rutaFondo() {
-        return "imagenes/fondo_config.png";
+        return "imagenes/fondo_ajustes.png";
     }
 
     @Override
@@ -105,7 +105,7 @@ public class ConfigDatos extends ScreenBase {
             }
         });
 
-        btnVolver = new TextButton(Texto.VOLVER.get(), skin, "small");
+        btnVolver = new TextButton(Texto.VOLVER.get(), skin, "secundario");
         btnVolver.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -117,26 +117,26 @@ public class ConfigDatos extends ScreenBase {
         tabla.setFillParent(true);
         tabla.add(lblTitulo).colspan(2).padBottom(20).row();
 
-        tabla.add(new Label(Texto.USUARIO.get(), skin)).right().padRight(16).pad(6);
+        tabla.add(new Label(Texto.USUARIO.get(), skin)).right().pad(5).padRight(10);
         tabla.add(new Label(perfil.getUser(), skin)).left().row();
-        tabla.add(new Label(Texto.REGISTRO.get(), skin)).right().padRight(16).pad(6);
+        tabla.add(new Label(Texto.REGISTRO.get(), skin)).right().pad(5).padRight(10);
         tabla.add(new Label(formato.format(perfil.getFechaReg()), skin)).left().row();
-        tabla.add(new Label(Texto.ULTIMA_SESION.get(), skin)).right().padRight(16).pad(6);
+        tabla.add(new Label(Texto.ULTIMA_SESION.get(), skin)).right().pad(5).padRight(10);
         tabla.add(new Label(formato.format(perfil.getLastDate()), skin)).left().row();
 
-        tabla.add(new Label(Texto.NOMBRE_COMPLETO.get(), skin)).right().padRight(16).pad(6).padTop(18);
-        tabla.add(txtNombre).width(240).left().padTop(18).row();
-        tabla.add(lblNombre).colspan(2).width(380).row();
-        tabla.add(btnNombre).colspan(2).width(240).height(46).padTop(6).row();
+        tabla.add(new Label(Texto.NOMBRE_COMPLETO.get(), skin)).right().pad(5).padRight(10).padTop(18);
+        tabla.add(txtNombre).width(165).left().padTop(18).row();
+        tabla.add(lblNombre).colspan(2).width(320).row();
+        tabla.add(btnNombre).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).padTop(6).row();
 
-        tabla.add(new Label(Texto.CONTRASENA_ACTUAL.get(), skin)).right().padRight(16).pad(6).padTop(22);
-        tabla.add(txtActual).width(240).left().padTop(22).row();
-        tabla.add(new Label(Texto.CONTRASENA_NUEVA.get(), skin)).right().padRight(16).pad(6);
-        tabla.add(txtNueva).width(240).left().row();
-        tabla.add(new Label(Texto.REPETIR_NUEVA.get(), skin)).right().padRight(16).pad(6);
-        tabla.add(txtConfirmar).width(240).left().row();
-        tabla.add(lblPass).colspan(2).width(380).row();
-        tabla.add(btnPass).colspan(2).width(240).height(46).padTop(6).row();
+        tabla.add(new Label(Texto.CONTRASENA_ACTUAL.get(), skin)).right().pad(5).padRight(10).padTop(22);
+        tabla.add(txtActual).width(165).left().padTop(22).row();
+        tabla.add(new Label(Texto.CONTRASENA_NUEVA.get(), skin)).right().pad(5).padRight(10);
+        tabla.add(txtNueva).width(165).left().row();
+        tabla.add(new Label(Texto.REPETIR_NUEVA.get(), skin)).right().pad(5).padRight(10);
+        tabla.add(txtConfirmar).width(165).left().row();
+        tabla.add(lblPass).colspan(2).width(320).row();
+        tabla.add(btnPass).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).padTop(6).row();
 
         TextButton btnCuenta = new TextButton(Texto.ELIMINAR_CUENTA.get(), skin, "small");
         btnCuenta.addListener(new ChangeListener() {
@@ -146,8 +146,8 @@ public class ConfigDatos extends ScreenBase {
             }
         });
         Table fila = new Table();
-        fila.add(btnVolver).width(170).height(50).padRight(10);
-        fila.add(btnCuenta).width(170).height(50);
+        fila.add(btnVolver).width(ANCHO_BOTON_PAR).height(ALTO_BOTON).padRight(10);
+        fila.add(btnCuenta).width(ANCHO_BOTON_PAR).height(ALTO_BOTON);
         tabla.add(fila).colspan(2).padTop(22).row();
         escenario.addActor(tabla);
     }

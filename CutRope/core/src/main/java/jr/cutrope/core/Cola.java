@@ -1,5 +1,6 @@
 package jr.cutrope.core;
 
+// Cola: cola propia con nodos enlazados, sincronizada (synchronized + wait/notifyAll) para usarla entre hilos.
 public class Cola<T> {
     private Nodo<T> frente;
     private Nodo<T> fin;
@@ -42,6 +43,7 @@ public class Cola<T> {
         return frente.getValor();
     }
 
+    // Sincronizacion (hilos): el hilo consumidor duerme con wait() hasta que encolar() hace notifyAll().
     public synchronized T esperar() throws InterruptedException {
         while (frente == null) {
             wait();

@@ -15,6 +15,7 @@ public class Estadisticas implements Serializable {
     private final int[] mejorPuntaje = new int[NIVELES];
     private final long[] tiempoGanado = new long[NIVELES];
     private final int[] vecesGanado = new int[NIVELES];
+    // Pila: historial de partidas del jugador (la mas reciente arriba).
     private final Pila<Jugada> historial = new Pila<>();
 
     public void nuevaPartida() {

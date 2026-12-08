@@ -15,6 +15,7 @@ import jr.cutrope.game.Audio;
 import jr.cutrope.io.Imagenes;
 import jr.cutrope.io.Texto;
 import jr.cutrope.game.Musica;
+import jr.cutrope.UI.Tema;
 import jr.cutrope.io.DataManage;
 
 public class Main extends Game {
@@ -42,6 +43,8 @@ public class Main extends Game {
         skin.add("font-big", fuenteGrande, BitmapFont.class);
         skin.addRegions(new TextureAtlas(Gdx.files.internal("glassy/skin/glassy-ui.atlas")));
         skin.load(Gdx.files.internal("glassy/skin/glassy-ui.json"));
+
+        Tema.aplicar(skin);
 
         gen.dispose();
         pm = new ProfileManager();

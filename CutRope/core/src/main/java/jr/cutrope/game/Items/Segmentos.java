@@ -20,6 +20,7 @@ public class Segmentos {
         return siguiente == null ? fin.getPosition() : siguiente.cuerpo.getPosition();
     }
 
+    // Recursivo/recursiva (recursividad): detecta si el corte cruza algun segmento conectado. Caso base: no hay siguiente.
     boolean cruza(Vector2 desde, Vector2 hasta, Body fin){
         if (Intersector.intersectSegments(desde, hasta, cuerpo.getPosition(), extremo(fin), null)) {
             return true;
@@ -37,6 +38,7 @@ public class Segmentos {
         }
     }
 
+    // Recursivo/recursiva (recursividad): propaga la gravedad de burbuja por toda la cadena de segmentos.
     void flotar(float gravedad){
         cuerpo.setGravityScale(gravedad);
         cuerpo.setLinearDamping(1.5f);
@@ -46,6 +48,7 @@ public class Segmentos {
         }
     }
 
+    // Recursivo/recursiva (recursividad): propagacion del corte, destruye los segmentos conectados desde el ultimo hasta el primero.
     void destruir(World mundo){
         if(siguiente!=null){
             siguiente.destruir(mundo);

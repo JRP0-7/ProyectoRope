@@ -84,7 +84,7 @@ public class ConfigAvatar extends ScreenBase {
                 confirmar();
             }
         });
-        btnVolver = new TextButton(Texto.VOLVER.get(), skin, "small");
+        btnVolver = new TextButton(Texto.VOLVER.get(), skin, "secundario");
         btnVolver.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -99,8 +99,8 @@ public class ConfigAvatar extends ScreenBase {
         tabla.add(vista).size(120).pad(10).row();
         tabla.add(rejilla).padTop(10).row();
         tabla.add(lblDato).padTop(8).row();
-        tabla.add(btnGuardar).width(240).height(50).padTop(12).row();
-        tabla.add(btnVolver).width(240).height(50).padTop(8).row();
+        tabla.add(btnGuardar).width(ANCHO_BOTON).height(ALTO_BOTON).padTop(12).row();
+        tabla.add(btnVolver).width(ANCHO_BOTON).height(ALTO_BOTON).padTop(8).row();
         escenario.addActor(tabla);
     }
 

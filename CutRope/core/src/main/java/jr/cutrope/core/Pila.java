@@ -5,6 +5,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 
+// Pila: pila propia con nodos enlazados, serializacion en archivo binario. writeObject/readObject iterativos para guardarla en binario sin StackOverflow.
 public class Pila<T> implements Serializable{
     private transient Nodo<T> actual;
     private transient int size;

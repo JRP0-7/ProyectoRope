@@ -1,5 +1,6 @@
 package jr.cutrope.io;
 
+// Idioma (espanol e ingles): todos los textos en espanol e ingles; el idioma actual es estatico y se aplica al instante.
 public enum Texto {
     VOLVER("Volver", "Back"),
     SALIR("Salir", "Exit"),

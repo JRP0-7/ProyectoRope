@@ -4,6 +4,7 @@ import jr.cutrope.Main;
 import jr.cutrope.UI.ScreenBase;
 
 public class ScreenNavigator {
+    // Pila: pila de navegacion: avanzar() apila la pantalla, regresar() la desapila y muestra la anterior.
     Pila<ScreenBase> vistas = new Pila<>();
     Main principal;
 

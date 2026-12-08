@@ -8,6 +8,7 @@ import jr.cutrope.core.Cola;
 import java.util.EnumMap;
 
 public class Audio {
+    // Cola: cola de efectos de sonido, se reproducen en orden en el hilo-audio sin bloquear el juego.
     private final Cola<Efectos> sonidos = new Cola<>();
     private final EnumMap<Efectos, Sound> bancos = new EnumMap<>(Efectos.class);
     private final Acciones<Efectos> hilo;

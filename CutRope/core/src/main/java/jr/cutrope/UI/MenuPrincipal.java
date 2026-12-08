@@ -82,7 +82,7 @@ public class MenuPrincipal extends ScreenBase{
             }
         });
 
-        TextButton btnSalir = new  TextButton(Texto.SALIR.get(), skin, "small");
+        TextButton btnSalir = new  TextButton(Texto.SALIR.get(), skin, "secundario");
         btnSalir.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -90,14 +90,14 @@ public class MenuPrincipal extends ScreenBase{
             }
         });
 
-        tablaInicio.add(lblUsuario).colspan(2).row();
+        tablaInicio.add(lblUsuario).width(ANCHO_BOTON).colspan(2).row();
         tablaInicio.add(fotoPerfil).height(60).width(60).colspan(2).row();
-        tablaInicio.add(btnJugar).width(220).height(50).colspan(2).row();
-        tablaInicio.add(btnEstadisticas).width(220).height(50).colspan(2).row();
-        tablaInicio.add(btnRanking).width(220).height(50).colspan(2).row();
-        tablaInicio.add(btnConfiguracion).width(220).height(50).colspan(2).row();
-        tablaInicio.add(btnCerrar).width(220).height(50).colspan(2).row();
-        tablaInicio.add(btnSalir).width(220).height(50).colspan(2).row();
+        tablaInicio.add(btnJugar).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).row();
+        tablaInicio.add(btnEstadisticas).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).row();
+        tablaInicio.add(btnRanking).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).row();
+        tablaInicio.add(btnConfiguracion).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).row();
+        tablaInicio.add(btnCerrar).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).row();
+        tablaInicio.add(btnSalir).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).row();
 
         escenario.addActor(tablaInicio);
 

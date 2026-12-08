@@ -7,14 +7,12 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.Window;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -40,7 +38,9 @@ public abstract class ScreenBase implements Screen {
             public void draw() {
                 if (fondo != null) {
                     ajustarMargenes();
-                    respaldarTextos(getRoot());
+                    if (usarTextoOscuro()) {
+                        pintarTextos(getRoot());
+                    }
                 }
                 super.draw();
             }
@@ -57,16 +57,23 @@ public abstract class ScreenBase implements Screen {
         ponerFondo();
     }
 
-    protected static final Color ROJO = new Color(1f, 0.35f, 0.3f, 1f);
-    protected static final Color VERDE = new Color(0.45f, 1f, 0.45f, 1f);
-    protected static final Color SALMON = new Color(1f, 0.6f, 0.55f, 1f);
+    protected static final float ANCHO_BOTON = 260f;
+    protected static final float ALTO_BOTON = 44f;
+    protected static final float ANCHO_BOTON_PAR = 170f;
+    protected static final Color ROJO = new Color(0.68f, 0.10f, 0.07f, 1f);
+    protected static final Color VERDE = new Color(0.13f, 0.40f, 0.08f, 1f);
+    protected static final Color SALMON = new Color(0.62f, 0.22f, 0.12f, 1f);
 
     private int margenAplicado;
+
+    protected boolean usarTextoOscuro() {
+        return true;
+    }
 
     protected float margenSuperior() {
         String ruta = rutaFondo();
         if ("imagenes/fondo_menu.png".equals(ruta)) {
-            return 0.37f;
+            return 0.35f;
         }
         if ("imagenes/fondo_estadisticas.png".equals(ruta)) {
             return 0.09f;
@@ -80,7 +87,7 @@ public abstract class ScreenBase implements Screen {
     protected float margenInferior() {
         String ruta = rutaFondo();
         if ("imagenes/fondo_menu.png".equals(ruta)) {
-            return 0.06f;
+            return 0.16f;
         }
         if ("imagenes/fondo_estadisticas.png".equals(ruta)) {
             return 0.07f;
@@ -105,65 +112,41 @@ public abstract class ScreenBase implements Screen {
         }
     }
 
-    private void respaldarTextos(Actor actor) {
+    private void pintarTextos(Actor actor) {
         if (actor instanceof Window) {
             return;
         }
         if (actor instanceof Label) {
-            respaldar((Label) actor);
+            pintar((Label) actor);
             return;
         }
         if (actor instanceof CheckBox) {
-            respaldar(((CheckBox) actor).getLabel());
+            CheckBox casilla = (CheckBox) actor;
+            if (!Tema.CAFE.equals(casilla.getStyle().fontColor)) {
+                CheckBox.CheckBoxStyle estilo = new CheckBox.CheckBoxStyle(casilla.getStyle());
+                estilo.fontColor = Tema.CAFE;
+                casilla.setStyle(estilo);
+            }
             return;
         }
-        if (actor instanceof Button) {
+        if (actor instanceof Button || actor instanceof SelectBox || actor instanceof TextField) {
             return;
         }
         if (actor instanceof Group) {
             for (Actor hijo : ((Group) actor).getChildren()) {
-                respaldarTextos(hijo);
+                pintarTextos(hijo);
             }
         }
     }
 
-    private void respaldar(Label etiqueta) {
-        Drawable actual = etiqueta.getStyle().background;
-        boolean vacio = etiqueta.getText().length() == 0;
-        if (actual != null && actual != respaldoTexto) {
-            return;
+    private void pintar(Label etiqueta) {
+        Color color = Color.WHITE.equals(etiqueta.getColor()) ? Tema.CAFE : Color.WHITE;
+        if (!color.equals(etiqueta.getStyle().fontColor)) {
+            Label.LabelStyle estilo = new Label.LabelStyle(etiqueta.getStyle());
+            estilo.fontColor = color;
+            etiqueta.setStyle(estilo);
         }
-        if (vacio) {
-            if (actual != null) {
-                Label.LabelStyle sin = new Label.LabelStyle(etiqueta.getStyle());
-                sin.background = null;
-                etiqueta.setStyle(sin);
-            }
-            return;
-        }
-        if (actual != null) {
-            return;
-        }
-        if (respaldoTexto == null) {
-            Pixmap punto = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
-            punto.setColor(0f, 0f, 0f, 0.6f);
-            punto.fill();
-            texRespaldo = new Texture(punto);
-            punto.dispose();
-            TextureRegionDrawable dibujo = new TextureRegionDrawable(new TextureRegion(texRespaldo));
-            dibujo.setLeftWidth(6f);
-            dibujo.setRightWidth(6f);
-            dibujo.setTopHeight(2f);
-            dibujo.setBottomHeight(2f);
-            respaldoTexto = dibujo;
-        }
-        Label.LabelStyle estilo = new Label.LabelStyle(etiqueta.getStyle());
-        estilo.background = respaldoTexto;
-        etiqueta.setStyle(estilo);
     }
-
-    private Drawable respaldoTexto;
-    private Texture texRespaldo;
 
     protected String rutaFondo() {
         return "imagenes/fondo_menu.png";
@@ -171,6 +154,7 @@ public abstract class ScreenBase implements Screen {
 
     protected void ponerFondo() {
         fondo = null;
+        margenAplicado = 0;
         String ruta = rutaFondo();
         Texture textura = ruta == null ? null : Imagenes.obtener(ruta);
         if (textura == null) {
@@ -201,11 +185,6 @@ public abstract class ScreenBase implements Screen {
         if(this.escenario!=null){
             escenario.dispose();
             escenario=null;
-            if (texRespaldo != null) {
-                texRespaldo.dispose();
-                texRespaldo = null;
-                respaldoTexto = null;
-            }
         }
     }
 

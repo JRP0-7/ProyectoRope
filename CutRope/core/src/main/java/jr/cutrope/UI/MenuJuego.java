@@ -33,6 +33,7 @@ public class MenuJuego extends ScreenBase{
     @Override
     public void show() {
         super.iniciarStage();
+        juego.getMusica().cambiar(juego.getPreferencias().getMusicMenu());
 
         Skin skin = juego.getSkin();
         Table tablaInicio = new Table();
@@ -85,7 +86,7 @@ public class MenuJuego extends ScreenBase{
             }
         });
 
-        btnVolver = new  TextButton(Texto.VOLVER.get(), skin, "small");
+        btnVolver = new  TextButton(Texto.VOLVER.get(), skin, "secundario");
         btnVolver.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -104,10 +105,10 @@ public class MenuJuego extends ScreenBase{
         lblMensaje = new Label("", skin);
         lblMensaje.setWrap(true);
 
-        tablaInicio.add(btnNewGame).colspan(2).height(60).width(300).row();
-        tablaInicio.add(btnContinuar).colspan(2).height(60).width(300).row();
-        tablaInicio.add(btnEliminar).colspan(2).height(60).width(300).row();
-        tablaInicio.add(btnVolver).colspan(2).height(60).width(300).row();
+        tablaInicio.add(btnNewGame).width(ANCHO_BOTON).height(ALTO_BOTON).padTop(60).colspan(2).row();
+        tablaInicio.add(btnContinuar).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).row();
+        tablaInicio.add(btnEliminar).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).row();
+        tablaInicio.add(btnVolver).width(ANCHO_BOTON).height(ALTO_BOTON).colspan(2).row();
         tablaInicio.add(lblMensaje).colspan(2).height(60).width(300).row();
         escenario.addActor(tablaInicio);
 

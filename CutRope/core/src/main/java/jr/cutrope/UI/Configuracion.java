@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import jr.cutrope.Main;
+import jr.cutrope.io.Musicas;
 
 public class Configuracion extends ScreenBase {
     private TextButton btnDatos;
@@ -31,6 +32,7 @@ public class Configuracion extends ScreenBase {
     @Override
     public void show() {
         super.iniciarStage();
+        juego.getMusica().cambiar(Musicas.CONFIG);
         Skin skin = juego.getSkin();
 
         Label lblTitulo = new Label(Texto.CONFIGURACION.get(), skin, "big");
@@ -63,7 +65,7 @@ public class Configuracion extends ScreenBase {
                 juego.getScreenNavigator().avanzar(new ConfigIdioma(juego));
             }
         });
-        btnVolver = new TextButton(Texto.VOLVER.get(), skin, "small");
+        btnVolver = new TextButton(Texto.VOLVER.get(), skin, "secundario");
         btnVolver.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -74,11 +76,11 @@ public class Configuracion extends ScreenBase {
         Table tabla = new Table();
         tabla.setFillParent(true);
         tabla.add(lblTitulo).padBottom(30).row();
-        tabla.add(btnDatos).width(240).height(50).pad(6).row();
-        tabla.add(btnAvatar).width(240).height(50).pad(6).row();
-        tabla.add(btnAudio).width(240).height(50).pad(6).row();
-        tabla.add(btnIdioma).width(240).height(50).pad(6).row();
-        tabla.add(btnVolver).width(240).height(50).padTop(24).row();
+        tabla.add(btnDatos).width(ANCHO_BOTON).height(ALTO_BOTON).pad(6).row();
+        tabla.add(btnAvatar).width(ANCHO_BOTON).height(ALTO_BOTON).pad(6).row();
+        tabla.add(btnAudio).width(ANCHO_BOTON).height(ALTO_BOTON).pad(6).row();
+        tabla.add(btnIdioma).width(ANCHO_BOTON).height(ALTO_BOTON).pad(6).row();
+        tabla.add(btnVolver).width(ANCHO_BOTON).height(ALTO_BOTON).padTop(24).row();
         escenario.addActor(tabla);
 
     }

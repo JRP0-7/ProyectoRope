@@ -21,6 +21,7 @@ public class Perfil implements Serializable {
         this.nombre = name;
         salt = new byte[16];
         secureRandom.nextBytes(salt);
+        // Contrasena protegida (hash): la contrasena nunca se guarda en texto: se guarda el hash SHA-256 con una sal aleatoria por usuario.
         this.pass = Autentificacion.hash(pass, salt);
         this.fechaReg = new Date();
         this.lastDate = new Date();

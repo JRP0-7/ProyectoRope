@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import jr.cutrope.game.Niveles.Nivel;
 
+// Herencia (jerarquia): elementos del juego, clase abstracta: Estrella, Burbuja, Caramelo, Bicho, Resortera y Pinchos (PinchoMovil hereda de Pinchos).
 public abstract class GameItems {
     public static final float PPM = 100f;
 

@@ -1,9 +1,11 @@
 Imagenes opcionales del juego (PNG con estos nombres exactos).
 Si un archivo no existe, el juego usa el dibujo por defecto.
 
-fondo_menu.png        fondo de login, registro y menus
+fondo_menu.png        fondo de login y menus
 fondo_estadisticas.png  fondo de estadisticas y ranking
 fondo_config.png      fondo de las pantallas de configuracion
+fondo_registro.png    fondo de la pantalla de registro
+fondo_ajustes.png     fondo de audio y datos personales
 fondo_mapa.png        fondo del mapa de niveles (los 5 botones de nivel van sobre los 5 circulos)
 fondo_nivel1.png      fondo del nivel 1 (proporcion 9:16, por ejemplo 900x1600)
 fondo_nivel2.png      fondo del nivel 2

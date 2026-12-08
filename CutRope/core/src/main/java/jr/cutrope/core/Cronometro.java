@@ -1,5 +1,6 @@
 package jr.cutrope.core;
 
+// Hilo (thread) y sincronizacion: hilo del temporizador del nivel. pausar/reanudar con wait/notifyAll; metodos synchronized protegen el tiempo.
 public class Cronometro extends Thread {
     private long tiempo;
     private boolean corriendo;

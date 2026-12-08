@@ -70,7 +70,7 @@ public class LevelMap extends ScreenBase{
             escenario.addActor(btnNivel);
         }
 
-        btnVolver = new TextButton(Texto.VOLVER_MENU.get(), skin, "small");
+        btnVolver = new TextButton(Texto.VOLVER_MENU.get(), skin, "secundario");
         btnVolver.setWidth(ANCHO_VOLVER);
         btnVolver.addListener(new ChangeListener() {
             @Override

@@ -19,6 +19,7 @@ public class GameZone extends GameBase{
     private World mundo;
     private final Array<GameItems> items = new Array<>();
     private final Array<Cuerda> cuerdas= new Array<>();
+    // Pila: historial de cortes del nivel; se usa en el resumen de victoria (ordenCortes).
     private final Pila<Integer> cortes = new Pila<>();
     private Caramelo candy;
     private Body cuerpoDulce;
@@ -67,6 +68,7 @@ public class GameZone extends GameBase{
         acumulador += Math.min(delta, 0.05f);
         while(acumulador >=PASO){
             mundo.step(PASO, 30, 12);
+            // Polimorfismo: se recorre una lista de GameItems; cada objeto ejecuta su propio actualizar().
             for(GameItems item : items){
                 item.actualizar(PASO);
             }
@@ -112,6 +114,7 @@ public class GameZone extends GameBase{
         for (Cuerda cuerda : cuerdas) {
             cuerda.dibujar(pincel);
         }
+        // Polimorfismo: dibujar() de cada subclase se invoca a traves de la clase base.
         for(GameItems gi : items){
             gi.dibujar(pincel);
         }

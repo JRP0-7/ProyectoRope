@@ -37,11 +37,11 @@ public class Preferencias implements Serializable {
     }
 
     public Musicas getMusicMenu() {
-        return musicMenu;
+        return musicMenu.elegibleO(Musicas.MENU1);
     }
 
     public Musicas getMusicGame() {
-        return musicGame;
+        return musicGame.elegibleO(Musicas.GAME1);
     }
 
     public boolean isMusica() {

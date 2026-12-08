@@ -33,6 +33,7 @@ import jr.cutrope.game.*;
 import jr.cutrope.io.Imagenes;
 import jr.cutrope.io.Musicas;
 
+// Herencia y abstracta (abstraccion): base de los 5 niveles: Nivel1..Nivel5 solo definen construirItems() y getTotalEstrellas() (dificultad propia).
 public abstract class Nivel extends ScreenBase {
 
     protected enum Estado {JUGANDO, PAUSADO, GANADO, PERDIDO}
@@ -61,6 +62,7 @@ public abstract class Nivel extends ScreenBase {
     private SpriteBatch lote;
     private String rutaFondoNivel;
     private Label lblPuntaje;
+    // Cola: cola de eventos del juego (estrella, corte, fallo, victoria...) procesada por el hilo-eventos.
     private final Cola<Evento> eventos = new Cola<>();
 
     private Label lblVidas;
@@ -92,6 +94,7 @@ public abstract class Nivel extends ScreenBase {
         Box2D.init();
         vidas = VIDAS_INICIALES;
         corte = new Corte(vista, zona, this);
+        // Hilo (thread): hilo-eventos, reproduce el sonido y manda procesar(e) al hilo grafico con postRunnable (el dibujo solo en el hilo principal).
         hilo = new Acciones<>(eventos, e -> {
             juego.getAudio().reproducir(e.getEfecto());
             Gdx.app.postRunnable(() -> procesar(e));
@@ -137,6 +140,7 @@ public abstract class Nivel extends ScreenBase {
     }
 
     @Override
+    // Hilo: al salir del nivel se interrumpen hilo-eventos y el cronometro (no quedan hilos sueltos).
     public void hide() {
         super.hide();
         hilo.interrupt();
@@ -181,12 +185,20 @@ public abstract class Nivel extends ScreenBase {
     }
 
     protected void ganar(int estrellas) throws UserDataErrorException, CreationErrorException {
-        int puntaje = estrellas * 100;
+        int puntaje = calcularPuntaje();
         partida.beatLevel(numero, puntaje, estrellas);
         GameManager gm = new GameManager(juego.getPerfilActual().getUser());
         gm.guardarPartida(partida);
     }
 
+    private int calcularPuntaje(){
+        int segundos = reloj.getSegundos();
+        int bono = (int) Math.max(0, 200-(segundos*5));
+        int bonoV = (int) Math.max(0, 150 - (vidas*50));
+        return estrellas*100+bono + bonoV;
+    }
+
+    // Abstracto/abstracta (abstraccion): metodo abstracto, cada nivel coloca sus propios objetos.
     protected abstract void construirItems();
 
     protected abstract int getTotalEstrellas();
@@ -228,7 +240,7 @@ public abstract class Nivel extends ScreenBase {
         } catch (UserDataErrorException | CreationErrorException e) {
             Gdx.app.error("Nivel", e.getMessage());
         }
-        int segundos = registrarJugada(true, estrellas * 100);
+        int segundos = registrarJugada(true, calcularPuntaje());
         actualizarHud();
         boolean ultimo = numero >= Listado.values().length;
         String datos = Texto.NIVEL_PASADO.get() + "\n" +
@@ -236,7 +248,7 @@ public abstract class Nivel extends ScreenBase {
             + "\n" + Texto.CORTES.get() + ": " + zona.ordenCortes()
             + "\n" + Texto.FALLOS.get() + ": " + (VIDAS_INICIALES - vidas)
             + "\n" + Texto.TIEMPO.get() + ": " + segundos + " s"
-            + "\n" + Texto.PUNTAJE.get() + ": " + estrellas * 100;
+            + "\n" + Texto.PUNTAJE.get() + ": " + calcularPuntaje();
         if (ultimo) {
             datos = Texto.FELICIDADES.get() + "\n" + datos
                 + "\n" + Texto.PUNTAJE_TOTAL.get() + ": " + partida.getTotalPoints()
@@ -294,6 +306,7 @@ public abstract class Nivel extends ScreenBase {
         }
     }
 
+    // Hilo y pausa: al pausar se detienen el cronometro y el corte; la logica no avanza mientras estado != JUGANDO.
     private void pausar() {
         if (estado != Estado.JUGANDO) {
             return;

@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import jr.cutrope.Main;
+import jr.cutrope.io.Musicas;
 import jr.cutrope.data.Estadisticas;
 import jr.cutrope.data.Jugada;
 
@@ -28,7 +29,7 @@ public class VerEstadisticas extends ScreenBase {
     }
 
     private void fila(Table tabla, Skin skin, String nombre, String valor) {
-        tabla.add(new Label(nombre, skin)).right().padRight(16).pad(4);
+        tabla.add(new Label(nombre, skin)).right().pad(4).padRight(12);
         tabla.add(new Label(valor, skin)).left().row();
     }
 
@@ -40,6 +41,7 @@ public class VerEstadisticas extends ScreenBase {
     @Override
     public void show() {
         super.iniciarStage();
+        juego.getMusica().cambiar(Musicas.RANKING);
         Skin skin = juego.getSkin();
         Estadisticas est = juego.getPm().cargarEstadisticas(juego.getPerfilActual().getUser());
         SimpleDateFormat formato = new SimpleDateFormat("dd/MM HH:mm");
@@ -63,16 +65,17 @@ public class VerEstadisticas extends ScreenBase {
         }
         for (Jugada j : jugadas) {
             Label linea = new Label(formato.format(j.getFecha())
-                + "   " + Texto.NIVEL.get() + " " + j.getNivel()
-                + "   " + (j.isGano() ? Texto.GANADO.get() : Texto.PERDIDO.get())
-                + "   " + j.getPuntaje() + " pts   " + j.getSegundos() + " s", skin);
+                + "  " + Texto.NIVEL.get() + " " + j.getNivel()
+                + "  " + (j.isGano() ? Texto.GANADO.get() : Texto.PERDIDO.get())
+                + "  " + j.getPuntaje() + " pts  " + j.getSegundos() + " s", skin);
+            linea.setFontScale(0.8f);
             linea.setColor(j.isGano() ? VERDE : SALMON);
             lista.add(linea).left().pad(3).row();
         }
         ScrollPane historial = new ScrollPane(lista, skin);
         historial.setFadeScrollBars(false);
 
-        TextButton btnVolver = new TextButton(Texto.VOLVER.get(), skin, "small");
+        TextButton btnVolver = new TextButton(Texto.VOLVER.get(), skin, "secundario");
         btnVolver.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -85,8 +88,8 @@ public class VerEstadisticas extends ScreenBase {
         tabla.add(lblTitulo).padBottom(14).row();
         tabla.add(datos).row();
         tabla.add(new Label(Texto.HISTORIAL.get(), skin)).padTop(14).row();
-        tabla.add(historial).width(420).height(180).row();
-        tabla.add(btnVolver).width(240).height(50).padTop(14).row();
+        tabla.add(historial).width(370).height(180).row();
+        tabla.add(btnVolver).width(ANCHO_BOTON).height(ALTO_BOTON).padTop(14).row();
         escenario.addActor(tabla);
     }
 

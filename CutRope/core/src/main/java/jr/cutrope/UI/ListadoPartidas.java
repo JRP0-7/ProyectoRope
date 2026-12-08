@@ -7,6 +7,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import jr.cutrope.Main;
+import jr.cutrope.io.Musicas;
 import jr.cutrope.error.ArchivoCorruptoException;
 import jr.cutrope.error.UserDataErrorException;
 import jr.cutrope.game.GameManager;
@@ -24,8 +25,19 @@ public class ListadoPartidas extends ScreenBase{
     }
 
     @Override
+    protected float margenSuperior() {
+        return 0.26f;
+    }
+
+    @Override
+    protected float margenInferior() {
+        return 0.01f;
+    }
+
+    @Override
     public void show() {
         super.iniciarStage();
+        juego.getMusica().cambiar(Musicas.PARTIDAS);
 
         Skin skin = juego.getSkin();
         Table tablaInicio = new  Table();
@@ -81,7 +93,7 @@ public class ListadoPartidas extends ScreenBase{
                         }
                     }
                 });
-                tablaInicio.add(btnPartida).width(300).row();
+                tablaInicio.add(btnPartida).width(300).height(108).padTop(4).row();
             }
             if(!existenP){
                 tablaInicio.add(new  Label(Texto.SIN_PARTIDAS.get(), skin)).row();
@@ -90,7 +102,7 @@ public class ListadoPartidas extends ScreenBase{
             tablaInicio.add(new Label(e.getMessage(), skin)).row();
         }
 
-        TextButton btnVolver = new TextButton(Texto.VOLVER_MENU.get(), skin, "small");
+        TextButton btnVolver = new TextButton(Texto.VOLVER_MENU.get(), skin, "secundario");
         btnVolver.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -98,7 +110,7 @@ public class ListadoPartidas extends ScreenBase{
             }
         });
 
-        tablaInicio.add(btnVolver).width(200).row();
+        tablaInicio.add(btnVolver).width(ANCHO_BOTON).height(ALTO_BOTON).row();
         escenario.addActor(tablaInicio);
 
 

@@ -30,5 +30,6 @@ public enum Listado {
         }
     };
 
+    // Polimorfismo y abstracto: cada constante del enum crea su propio nivel; el mapa solo conoce el tipo Nivel.
     public abstract Nivel crear(Main juego, Partida partida);
 }

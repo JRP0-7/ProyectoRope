@@ -3,6 +3,7 @@ package jr.cutrope.game.Items;
 import com.badlogic.gdx.math.Vector2;
 import jr.cutrope.game.GameZone;
 
+// Herencia (jerarquia): segundo nivel de herencia: GameItems > Pinchos > PinchoMovil.
 public class PinchoMovil extends Pinchos{
     private final float minX;
     private final float maxX;

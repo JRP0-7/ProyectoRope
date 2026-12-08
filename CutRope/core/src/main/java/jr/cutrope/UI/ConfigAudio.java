@@ -37,7 +37,7 @@ public class ConfigAudio extends ScreenBase {
 
     @Override
     protected String rutaFondo() {
-        return "imagenes/fondo_config.png";
+        return "imagenes/fondo_ajustes.png";
     }
 
     @Override
@@ -99,7 +99,7 @@ public class ConfigAudio extends ScreenBase {
         });
 
         selMenu = new SelectBox<>(skin);
-        selMenu.setItems(Musicas.MENU1, Musicas.MENU2, Musicas.MENU3, Musicas.MENU4);
+        selMenu.setItems(Musicas.elegibles());
         selMenu.setSelected(p.getMusicMenu());
         selMenu.addListener(new ChangeListener() {
             @Override
@@ -110,7 +110,7 @@ public class ConfigAudio extends ScreenBase {
         });
 
         selMapa = new SelectBox<>(skin);
-        selMapa.setItems(Musicas.GAME1, Musicas.GAME2, Musicas.GAME3, Musicas.GAME4);
+        selMapa.setItems(Musicas.elegibles());
         selMapa.setSelected(p.getMusicGame());
         selMapa.addListener(new ChangeListener() {
             @Override
@@ -132,16 +132,16 @@ public class ConfigAudio extends ScreenBase {
                     lblDato.setText(e.getMessage());
                     return;
                 }
-                juego.getMusica().cambiar(p.getMusicMenu());
+                juego.getMusica().cambiar(Musicas.CONFIG);
             }
         });
-        btnCancelar = new TextButton(Texto.CANCELAR.get(), skin, "small");
+        btnCancelar = new TextButton(Texto.CANCELAR.get(), skin, "secundario");
         btnCancelar.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 juego.setPreferencias(juego.getPm().cargarPreferencias(usuario));
                 juego.aplicarPreferencias();
-                juego.getMusica().cambiar(juego.getPreferencias().getMusicMenu());
+                juego.getMusica().cambiar(Musicas.CONFIG);
                 juego.getScreenNavigator().regresar();
             }
         });
@@ -151,23 +151,25 @@ public class ConfigAudio extends ScreenBase {
         tabla.setFillParent(true);
         tabla.add(lblTitulo).colspan(2).padBottom(24).row();
 
-        tabla.add(new Label(Texto.VOL_MUSICA.get(), skin)).right().padRight(16).pad(8);
-        tabla.add(sldMusica).width(220).left().row();
-        tabla.add(new Label(Texto.VOL_EFECTOS.get(), skin)).right().padRight(16).pad(8);
-        tabla.add(sldEfectos).width(220).left().row();
+        tabla.add(new Label(Texto.VOL_MUSICA.get(), skin)).right().padRight(8).pad(6);
+        tabla.add(sldMusica).width(150).left().row();
+        tabla.add(new Label(Texto.VOL_EFECTOS.get(), skin)).right().padRight(8).pad(6);
+        tabla.add(sldEfectos).width(150).left().row();
 
-        tabla.add(chkMusica).left().colspan(2).padLeft(60).pad(6).row();
-        tabla.add(chkEfectos).left().colspan(2).padLeft(60).pad(6).row();
-        tabla.add(chkMute).left().colspan(2).padLeft(60).pad(6).row();
+        tabla.add(chkMusica).colspan(2).pad(3).row();
+        tabla.add(chkEfectos).colspan(2).pad(3).row();
+        tabla.add(chkMute).colspan(2).pad(3).row();
 
-        tabla.add(new Label(Texto.MUSICA_MENU.get(), skin)).right().padRight(16).pad(8).padTop(18);
-        tabla.add(selMenu).width(220).left().padTop(18).row();
-        tabla.add(new Label(Texto.MUSICA_MAPA.get(), skin)).right().padRight(16).pad(8);
-        tabla.add(selMapa).width(220).left().row();
+        tabla.add(new Label(Texto.MUSICA_MENU.get(), skin)).colspan(2).padTop(14).row();
+        tabla.add(selMenu).colspan(2).width(405).padTop(4).row();
+        tabla.add(new Label(Texto.MUSICA_MAPA.get(), skin)).colspan(2).padTop(8).row();
+        tabla.add(selMapa).colspan(2).width(405).padTop(4).row();
 
         tabla.add(lblDato).colspan(2).padTop(10).row();
-        tabla.add(btnGuardar).colspan(2).width(240).height(50).padTop(16).row();
-        tabla.add(btnCancelar).colspan(2).width(240).height(50).padTop(8).row();
+        Table botones = new Table();
+        botones.add(btnGuardar).width(ANCHO_BOTON_PAR).height(ALTO_BOTON).padRight(10);
+        botones.add(btnCancelar).width(ANCHO_BOTON_PAR).height(ALTO_BOTON);
+        tabla.add(botones).colspan(2).padTop(14).row();
         escenario.addActor(tabla);
 
     }
